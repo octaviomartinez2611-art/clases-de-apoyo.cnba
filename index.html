@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clases de apoyo CNBA</title>
+<meta name="description" content="Horarios de las clases de apoyo del Colegio Nacional de Buenos Aires: elegí tu materia y mirá días, horarios, aulas y profesores.">
+<meta property="og:title" content="Clases de apoyo CNBA">
+<meta property="og:description" content="Horarios de las clases de apoyo del Colegio Nacional de Buenos Aires: días, horarios, aulas y profesores por materia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e7d5b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,12 +54,18 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
 .note{color:var(--muted);font-size:14px;padding:0 2px}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:20px 16px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
 .foot{color:var(--muted);font-size:13px;padding:8px 2px 0}
+.head h1{margin:0;font-size:26px;line-height:1.2}
+.head p{margin:6px 0 0;color:var(--muted);font-size:15px}
 @media (max-width:480px){.row{grid-template-columns:1fr}.time{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <header class="head">
+    <h1>Clases de apoyo CNBA</h1>
+    <p>Elegí una materia (y, si querés, un profesor) para ver los días, horarios y aulas de las clases de apoyo del Colegio Nacional de Buenos Aires.</p>
+  </header>
   <div class="track" id="track" role="group" aria-label="Materia"></div>
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
