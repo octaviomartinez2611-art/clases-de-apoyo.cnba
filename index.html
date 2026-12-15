@@ -91,17 +91,33 @@ const track=document.getElementById('track'),out=document.getElementById('out'),
 const todayIdx=(new Date().getDay()+6)%7; // 0 = lunes
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+function makeChip(cls,v,t){
+  const b=document.createElement('button');
+  b.type='button';b.className=cls;b.textContent=t;b.dataset.v=v;
+  return b;
+}
+// ¿Estos son exactamente los botones que ya están, en el mismo orden?
+const sameOpts=(box,opts)=>box.children.length===opts.length&&[...box.children].every((b,i)=>b.dataset.v===opts[i][0]);
+// Después de rearmar una lista, devuelve el foco al botón que estaba elegido.
+function restoFocus(box,had){
+  if(had===null)return;
+  const t=[...box.children].find(b=>b.dataset.v===had)||box.children[0];
+  if(t)t.focus();
+}
 function chips(){
   const opts=[['*','Todas'],...MATS.map(m=>[m,m])];
-  if(track.children.length!==opts.length){
+  // Si los botones ya son los mismos no se toca el DOM: solo cambia el estado presionado y el foco no se pierde.
+  if(!sameOpts(track,opts)){
+    const had=track.contains(document.activeElement)?document.activeElement.dataset.v:null;
     track.innerHTML='';
     opts.forEach(([v,t])=>{
-      const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.dataset.v=v;
+      const b=makeChip('chip',v,t);
       b.onclick=()=>{state.m=v;state.p='';try{sessionStorage.setItem('mat',v)}catch(e){};chips();render();};
       track.appendChild(b);
     });
+    restoFocus(track,had);
   }
-  [...track.children].forEach(b=>b.setAttribute('aria-pressed',state.m===b.dataset.v));
+  [...track.children].forEach(b=>b.setAttribute('aria-pressed',String(state.m===b.dataset.v)));
 }
 function rowHTML(r,showMat){
   const who=r.p?esc(r.p):'';
@@ -124,16 +140,19 @@ function teachers(){
 function profChips(){
   const ts=teachers();
   profs.hidden=!ts.length;
-  const had=profs.contains(document.activeElement)?document.activeElement.dataset.v:null;
-  profs.innerHTML='';
-  if(!ts.length)return;
-  [['','Todos'],...ts.map(p=>[p,p])].forEach(([v,t])=>{
-    const b=document.createElement('button');b.type='button';b.className='pchip';b.textContent=t;b.dataset.v=v;
-    b.setAttribute('aria-pressed',state.p===v);
-    b.onclick=()=>{state.p=(state.p===v?'':v);render();};
-    profs.appendChild(b);
-    if(had===v)b.focus();
-  });
+  if(!ts.length){profs.innerHTML='';return;}
+  const opts=[['','Todos'],...ts.map(p=>[p,p])];
+  if(!sameOpts(profs,opts)){
+    const had=profs.contains(document.activeElement)?document.activeElement.dataset.v:null;
+    profs.innerHTML='';
+    opts.forEach(([v,t])=>{
+      const b=makeChip('pchip',v,t);
+      b.onclick=()=>{state.p=(state.p===v?'':v);render();};
+      profs.appendChild(b);
+    });
+    restoFocus(profs,had);
+  }
+  [...profs.children].forEach(b=>b.setAttribute('aria-pressed',String(state.p===b.dataset.v)));
 }
 function render(){
   profChips();
