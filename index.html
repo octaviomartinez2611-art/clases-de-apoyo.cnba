@@ -104,12 +104,29 @@ async function loadData() {
       '<span style="font-size:13px">Intentá recargar la página o contactá al colegio.</span></div>';
     return;
   }
+  readURL();
   init();
 }
 
 const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes'];
 const MATS=[...new Set(DATA.map(r=>r.m))];
 let S_MATS=[], S_PROF='';
+function readURL(){
+  const p=new URLSearchParams(location.search);
+  const m=p.get('m'); const pr=p.get('p');
+  if(m && MATS.includes(m)) S_MATS=[m];
+  if(pr){
+    const profs=[...new Set(DATA.filter(r=>S_MATS.length===0||S_MATS.includes(r.m)).map(r=>r.p).filter(Boolean))];
+    if(profs.includes(pr)) S_PROF=pr;
+  }
+}
+function writeURL(){
+  const p=new URLSearchParams();
+  if(S_MATS.length===1) p.set('m',S_MATS[0]);
+  if(S_PROF) p.set('p',S_PROF);
+  const url=p.toString() ? '?'+p.toString() : location.pathname;
+  history.replaceState(null,'',url);
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function chips(){
   const wrap=document.getElementById('track'); wrap.innerHTML='';
@@ -119,6 +136,7 @@ function chips(){
   profs.forEach(p=>{const btn=document.createElement('button'); btn.className='pchip'; btn.type='button'; btn.textContent=p; btn.setAttribute('aria-pressed',S_PROF===p); btn.onclick=()=>{S_PROF=S_PROF===p?'':p; chips(); render();}; pwrap.appendChild(btn)});
   const note=document.getElementById('note');
   if(S_PROF||S_MATS.length){note.hidden=false; note.innerHTML='Filtro: '+(S_MATS.join(', ')||'todas')+(S_PROF?' · '+S_PROF:'');} else note.hidden=true;
+  writeURL();
 }
 function render(){
   const out=document.getElementById('out'); out.innerHTML='';

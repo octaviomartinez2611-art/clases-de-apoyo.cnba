@@ -1,0 +1,7 @@
+[
+  {"materia": "Castellano", "años": "1er año", "dia": "Lunes", "horario": "14:00 a 15:30", "lugar": "Aula 101", "profesor": "García", "observaciones": "", "aulaVirtual": ""},
+  {"materia": "Castellano", "años": "2do año", "dia": "Martes", "horario": "14:00 a 15:30", "lugar": "Aula 102", "profesor": "García", "observaciones": "", "aulaVirtual": ""},
+  {"materia": "Matemática", "años": "1er año", "dia": "Miércoles", "horario": "14:00 a 15:30", "lugar": "Aula 201", "profesor": "López", "observaciones": "", "aulaVirtual": ""},
+  {"materia": "Matemática", "años": "2do año", "dia": "Jueves", "horario": "14:00 a 15:30", "lugar": "Aula 202", "profesor": "Martínez", "observaciones": "", "aulaVirtual": ""},
+  {"materia": "Inglés", "años": "1er año", "dia": "Viernes", "horario": "14:00 a 15:30", "lugar": "Aula 301", "profesor": "García", "observaciones": "", "aulaVirtual": ""}
+]
