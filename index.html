@@ -69,7 +69,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="track" id="track" role="group" aria-label="Materia"></div>
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
-  <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:8px">
+    <div class="empty"><span>Cargando horarios…</span><noscript><span>Tu navegador no está ejecutando JavaScript, así que no podemos mostrar la lista. Probá recargar la página o abrirla con otro navegador.</span></noscript></div>
+  </div>
   <div class="foot" id="foot">Datos publicados por el Colegio el 6 de noviembre de 2026. Pueden cambiar a fin de año.</div>
 </div>
 <script>
