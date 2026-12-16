@@ -75,103 +75,80 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="foot" id="foot">Datos publicados por el Colegio el 6 de noviembre de 2026. Pueden cambiar a fin de año.</div>
 </div>
 <script>
-const DATA=[{"m":"Biología","a":"Todos","d":"Lunes","h":"10:00 a 16:00","l":"Gabinete","p":"","o":"","u":""},{"m":"Biología","a":"Todos","d":"Martes","h":"10:00 a 16:00","l":"Gabinete","p":"","o":"","u":""},{"m":"Biología","a":"Todos","d":"Miércoles","h":"10:00 a 16:00","l":"Gabinete","p":"","o":"","u":""},{"m":"Biología","a":"Todos","d":"Jueves","h":"10:00 a 16:00","l":"Gabinete","p":"","o":"","u":""},{"m":"Biología","a":"Todos","d":"Viernes","h":"10:00 a 16:00","l":"Gabinete","p":"","o":"","u":""},{"m":"Castellano y Literatura","a":"1º y 2º","d":"Lunes","h":"11:05 a 11:40","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Pedro Ariztoy","o":"","u":""},{"m":"Castellano y Literatura","a":"1º, 2º, 4º y 5º","d":"Lunes","h":"11:40 a 12:15","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Eleonora Gonano","o":"Prioridad 4º y 5º","u":""},{"m":"Castellano y Literatura","a":"2º, 3º y 4º","d":"Lunes","h":"12:30 a 13:10","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Cecilia Komar Varela","o":"","u":""},{"m":"Castellano y Literatura","a":"1º, 3º y 4º","d":"Martes","h":"11:05 a 12:15","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Florencia Giménez de Castro","o":"","u":""},{"m":"Castellano y Literatura","a":"1º y 2º","d":"Martes","h":"13:55 a 14:35","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Pedro Ariztoy","o":"","u":""},{"m":"Castellano y Literatura","a":"2º, 3º y 4º","d":"Martes","h":"13:55 a 15:10","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Cecilia Komar Varela","o":"","u":""},{"m":"Castellano y Literatura","a":"1º a 5º","d":"Miércoles","h":"11:30 a 16:30","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Mauro Alfonso","o":"","u":""},{"m":"Castellano y Literatura","a":"1º a 5º","d":"Jueves","h":"12:30 a 15:30","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Mauro Alfonso","o":"","u":""},{"m":"Castellano y Literatura","a":"1º, 2º, 4º y 5º","d":"Jueves","h":"16:05 a 17:15","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Eleonora Gonano","o":"Prioridad 4º y 5º","u":""},{"m":"Castellano y Literatura","a":"2º, 3º y 4º","d":"Jueves","h":"17:20 a 18:00","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Analía Melgar","o":"","u":""},{"m":"Castellano y Literatura","a":"1º a 5º","d":"Viernes","h":"11:15 a 12:15","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Mauro Alfonso","o":"","u":""},{"m":"Castellano y Literatura","a":"1º a 5º","d":"Viernes","h":"13:50 a 15:30","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Mauro Alfonso","o":"","u":""},{"m":"Castellano y Literatura","a":"1º, 2º, 4º y 5º","d":"Viernes","h":"16:05 a 17:15","l":"Aula Javier Freixas (ex Aula 31), Patio frío, subsuelo","p":"Eleonora Gonano","o":"Prioridad 4º y 5º","u":""},{"m":"Francés","a":"Todos","d":"Lunes","h":"11:00 a 12:10","l":"Patio frío","p":"Samanta Giunta","o":"","u":""},{"m":"Francés","a":"Todos","d":"Martes","h":"09:50 a 12:15","l":"Patio frío","p":"Agustina Zuccoli","o":"","u":""},{"m":"Francés","a":"Todos","d":"Martes","h":"16:00 a 18:00","l":"Patio frío","p":"Julián Cuestas","o":"","u":""},{"m":"Francés","a":"Todos","d":"Jueves","h":"11:00 a 13:00","l":"Patio frío","p":"Samanta Giunta","o":"","u":""},{"m":"Francés","a":"Todos","d":"Jueves","h":"12:30 a 14:30","l":"Patio frío","p":"Noelia Luzar","o":"","u":""},{"m":"Francés","a":"Todos","d":"Jueves","h":"16:00 a 18:00","l":"Patio frío","p":"Julián Cuestas","o":"","u":""},{"m":"Francés","a":"Todos","d":"Viernes","h":"09:35 a 10:10","l":"Patio frío","p":"Samanta Giunta","o":"","u":""},{"m":"Física","a":"Todos","d":"Lunes","h":"15:30 a 17:00","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Física","a":"Todos","d":"Martes","h":"11:30 a 12:30","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Física","a":"Todos","d":"Miércoles","h":"14:30 a 15:30","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Física","a":"Todos","d":"Jueves","h":"14:00 a 15:00","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Física","a":"Todos","d":"Viernes","h":"11:30 a 12:30","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Física","a":"Todos","d":"Viernes","h":"17:15 a 18:15","l":"Gabinete de Física","p":"","o":"","u":""},{"m":"Geografía","a":"Sin precisar","d":"Martes","h":"11:00 a 12:00","l":"Gabinete de Geografía","p":"Prof. Iñón","o":"","u":"https://campus.cnba.uba.ar/course/view.php?id=3400"},{"m":"Geografía","a":"Sin precisar","d":"Martes","h":"11:30 a 13:30","l":"Gabinete de Geografía","p":"Prof. Ajón","o":"","u":""},{"m":"Geografía","a":"Sin precisar","d":"Martes","h":"13:10 a 14:30","l":"Gabinete de Geografía","p":"Prof. Moretti","o":"","u":"https://campus.cnba.uba.ar/course/view.php?id=3401"},{"m":"Geografía","a":"Sin precisar","d":"Miércoles","h":"11:00 a 12:00","l":"Gabinete de Geografía","p":"Prof. Iñón","o":"","u":"https://campus.cnba.uba.ar/course/view.php?id=3400"},{"m":"Geografía","a":"Sin precisar","d":"Miércoles","h":"11:05 a 11:40","l":"Gabinete de Geografía","p":"Prof. Moretti","o":"","u":"https://campus.cnba.uba.ar/course/view.php?id=3401"},{"m":"Historia","a":"Todos","d":"Lunes","h":"10:00 a 11:00","l":"Patio frío","p":"Rodrigo Cabrera","o":"","u":""},{"m":"Historia","a":"Todos","d":"Lunes","h":"12:00 a 14:00","l":"Patio frío","p":"Rodrigo Cabrera","o":"","u":""},{"m":"Historia","a":"Todos","d":"Martes","h":"14:10 a 15:20","l":"Patio frío","p":"Andrea Pandolfo","o":"","u":""},{"m":"Historia","a":"Todos","d":"Miércoles","h":"12:30 a 14:35","l":"Patio frío","p":"Daniel Kohen","o":"","u":""},{"m":"Historia","a":"Todos","d":"Miércoles","h":"15:15 a 15:40","l":"Patio frío","p":"Andrea Pandolfo","o":"","u":""},{"m":"Historia","a":"Todos","d":"Jueves","h":"17:30 a 18:50","l":"Patio frío","p":"Andrea Pandolfo","o":"","u":""},{"m":"Historia","a":"Todos","d":"Viernes","h":"14:10 a 15:15","l":"Patio frío","p":"Andrea Pandolfo","o":"","u":""},{"m":"Historia","a":"Todos","d":"Viernes","h":"17:30 a 18:50","l":"Patio frío","p":"Andrea Pandolfo","o":"","u":""},{"m":"Informática","a":"Todos","d":"Martes","h":"08:00 a 09:20","l":"Gabinete de Informática","p":"Luciano Morello","o":"","u":""},{"m":"Informática","a":"Todos","d":"Martes","h":"17:15 a 18:15","l":"Gabinete de Informática","p":"Marina Goldman","o":"","u":""},{"m":"Informática","a":"Todos","d":"Martes","h":"17:25 a 18:40","l":"Gabinete de Informática","p":"Agustín Moreno","o":"","u":""},{"m":"Informática","a":"1º año","d":"Miércoles","h":"15:00 a 17:00","l":"Gabinete de Informática","p":"","o":"","u":""},{"m":"Informática","a":"Todos","d":"Jueves","h":"08:00 a 10:45","l":"Gabinete de Informática","p":"Luciano Morello","o":"","u":""},{"m":"Informática","a":"Todos","d":"Jueves","h":"16:40 a 20:05","l":"Gabinete de Informática","p":"Agustín Moreno","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Lunes","h":"13:00 a 16:00","l":"CERLE","p":"Martina Poverene","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Martes","h":"08:00 a 16:00","l":"CERLE","p":"Martina Poverene","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Martes","h":"09:30 a 10:30","l":"CERLE","p":"Verónica Pernbaum","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Miércoles","h":"09:00 a 10:00","l":"CERLE","p":"Verónica Pernbaum","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Jueves","h":"08:15 a 08:55","l":"CERLE","p":"Carmen Restuccia","o":"","u":""},{"m":"Inglés","a":"Todos","d":"Jueves","h":"10:55 a 12:05","l":"CERLE","p":"Carmen Restuccia","o":"","u":""},{"m":"Latín","a":"Todos","d":"Lunes","h":"11:05 a 12:15","l":"Aula Javier Freixas, subsuelo","p":"Verónica Díaz Pereyro","o":"","u":""},{"m":"Latín","a":"Todos","d":"Martes","h":"16:05 a 17:15","l":"Aula Javier Freixas, subsuelo","p":"Karina Brosio","o":"","u":""},{"m":"Latín","a":"Todos","d":"Viernes","h":"11:05 a 12:15","l":"Aula Javier Freixas, subsuelo","p":"Melina Jurado","o":"","u":""},{"m":"Latín","a":"Todos","d":"Viernes","h":"12:30 a 14:30","l":"Aula Javier Freixas, subsuelo","p":"Melina Jurado","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"10:25 a 12:15","l":"Aula 33","p":"Mariela Miguiarra","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"12:30 a 17:15","l":"Aula 33","p":"Natalia Grandal","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"12:45 a 13:55","l":"Aula 33","p":"Mariela Miguiarra","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"13:10 a 15:55","l":"Aula 33","p":"Juan Salvarezza","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"13:55 a 14:35","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"16:05 a 17:15","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"17:25 a 18:05","l":"Aula 33","p":"Natalia Grandal","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Lunes","h":"17:25 a 19:30","l":"Aula 33","p":"Juan Salvarezza","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Martes","h":"11:40 a 12:15","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Martes","h":"13:55 a 14:35","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Martes","h":"14:35 a 15:55","l":"Aula 33","p":"Noelia Piñeiro","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Martes","h":"16:05 a 17:15","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"12:45 a 13:55","l":"Aula 33","p":"Mariela Miguiarra","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"13:10 a 13:45","l":"Aula 33","p":"Noelia Piñeiro","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"13:55 a 15:10","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"14:35 a 15:55","l":"Aula 33","p":"Noelia Piñeiro","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"14:35 a 15:55","l":"Aula 33","p":"Natalia Grandal","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"17:25 a 18:40","l":"Aula 33","p":"Noelia Piñeiro","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Miércoles","h":"18:05 a 20:05","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Jueves","h":"12:30 a 13:10","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Jueves","h":"13:10 a 14:25","l":"Aula 33","p":"Mariela Miguiarra","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Jueves","h":"14:35 a 17:15","l":"Aula 33","p":"Juan Salvarezza","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Jueves","h":"15:15 a 15:55","l":"Aula 33","p":"Noelia Piñeiro","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Jueves","h":"17:25 a 18:40","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"09:35 a 10:55","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"12:30 a 13:45","l":"Aula 33","p":"Ariana Carmona","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"13:55 a 15:55","l":"Aula 33","p":"Juan Salvarezza","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"14:35 a 15:10","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"17:25 a 20:05","l":"Aula 33","p":"Natalia Grandal","o":"","u":""},{"m":"Matemática","a":"Todos","d":"Viernes","h":"17:25 a 20:05","l":"Aula 33","p":"Diana Santovito","o":"","u":""},{"m":"Música","a":"Todos","d":"Lunes","h":"15:15 a 15:55","l":"Gabinete de Música","p":"Javier Escobar","o":"","u":""},{"m":"Música","a":"Todos","d":"Miércoles","h":"10:15 a 10:55","l":"Gabinete de Música","p":"Javier Escobar","o":"","u":""},{"m":"Química","a":"Todos","d":"Lunes","h":"09:00 a 12:00 y 13:00 a 18:00","l":"Gabinete de Química","p":"","o":"","u":""},{"m":"Química","a":"Todos","d":"Martes","h":"09:00 a 12:00 y 13:00 a 18:00","l":"Gabinete de Química","p":"","o":"","u":""},{"m":"Química","a":"Todos","d":"Miércoles","h":"09:00 a 12:00 y 13:00 a 18:00","l":"Gabinete de Química","p":"","o":"","u":""},{"m":"Química","a":"Todos","d":"Jueves","h":"09:00 a 12:00 y 13:00 a 18:00","l":"Gabinete de Química","p":"","o":"","u":""},{"m":"Química","a":"Todos","d":"Viernes","h":"09:00 a 12:00 y 13:00 a 18:00","l":"Gabinete de Química","p":"","o":"","u":""}];
+// Carga data.json (campos: materia, años, dia, horario, lugar, profesor, observaciones, aulaVirtual)
+// Si falla la carga, muestra mensaje y no rompe la página.
+let DATA = [];
+async function loadData() {
+  try {
+    const res = await fetch('data.json', {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.json();
+    // Mapea claves largas a las cortas que usa el resto del código
+    DATA = raw.map(r => ({
+      m: r.materia,
+      a: r.años,
+      d: r.dia,
+      h: r.horario,
+      l: r.lugar,
+      p: r.profesor,
+      o: r.observaciones,
+      u: r.aulaVirtual
+    }));
+  } catch (e) {
+    console.error('No se pudo cargar data.json:', e);
+    document.getElementById('out').innerHTML =
+      '<div class="empty"><span>⚠️ No se pudieron cargar los horarios.</span>' +
+      '<span style="font-size:13px">Intentá recargar la página o contactá al colegio.</span></div>';
+    return;
+  }
+  init();
+}
+
 const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes'];
 const MATS=[...new Set(DATA.map(r=>r.m))];
-const VENCE=new Date(new Date().getFullYear(),11,1); // la grilla de Castellano rige hasta fin de noviembre
-const vencida=new Date()>=VENCE;
-const NOTES={
-  'Castellano y Literatura':vencida
-    ?'⚠️ Esta grilla puede estar vencida: regía hasta el último día de clase de noviembre. Confirmá con el Colegio antes de ir, porque estos horarios pueden haber cambiado.'
-    :'Esta grilla rige hasta el último día de clase de noviembre. Después el Colegio publica otra.',
-  'Geografía':'El Colegio no aclara a qué año corresponde cada profesor.',
-  'Física':'Los TPs se consultan de lunes a viernes en el horario de atención del gabinete.'
-};
-const state={m:'Matemática',p:''};
-try{const s=sessionStorage.getItem('mat'); if(s&&(s==='*'||MATS.includes(s))) state.m=s;}catch(e){}
-const track=document.getElementById('track'),out=document.getElementById('out'),profs=document.getElementById('profs'),note=document.getElementById('note');
-const todayIdx=(new Date().getDay()+6)%7; // 0 = lunes
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function makeChip(cls,v,t){
-  const b=document.createElement('button');
-  b.type='button';b.className=cls;b.textContent=t;b.dataset.v=v;
-  return b;
-}
-// ¿Estos son exactamente los botones que ya están, en el mismo orden?
-const sameOpts=(box,opts)=>box.children.length===opts.length&&[...box.children].every((b,i)=>b.dataset.v===opts[i][0]);
-// Después de rearmar una lista, devuelve el foco al botón que estaba elegido.
-function restoFocus(box,had){
-  if(had===null)return;
-  const t=[...box.children].find(b=>b.dataset.v===had)||box.children[0];
-  if(t)t.focus();
-}
+let S_MATS=[], S_PROF='';
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function chips(){
-  const opts=[['*','Todas'],...MATS.map(m=>[m,m])];
-  // Si los botones ya son los mismos no se toca el DOM: solo cambia el estado presionado y el foco no se pierde.
-  if(!sameOpts(track,opts)){
-    const had=track.contains(document.activeElement)?document.activeElement.dataset.v:null;
-    track.innerHTML='';
-    opts.forEach(([v,t])=>{
-      const b=makeChip('chip',v,t);
-      b.onclick=()=>{state.m=v;state.p='';try{sessionStorage.setItem('mat',v)}catch(e){};chips();render();};
-      track.appendChild(b);
-    });
-    restoFocus(track,had);
-  }
-  [...track.children].forEach(b=>b.setAttribute('aria-pressed',String(state.m===b.dataset.v)));
-}
-function rowHTML(r,showMat){
-  const who=r.p?esc(r.p):'';
-  const yrs=r.a&&r.a!=='Todos'&&r.a!=='Sin precisar'
-    ?(/^\d+º año$/.test(r.a)?'Año: '+esc(r.a.replace(' año','')):'Años: '+esc(r.a))
-    :(r.a==='Todos'?'Todos los años':'');
-  const bits=[];
-  if(yrs)bits.push(yrs);
-  if(r.o)bits.push(esc(r.o));
-  if(r.u)bits.push('<a href="'+esc(r.u)+'" target="_blank" rel="noopener">Aula virtual</a>');
-  return '<div class="row"><div class="time">'+esc(r.h)+'</div><div class="info">'+
-    (showMat?'<span class="mat">'+esc(r.m)+'</span>':'')+
-    '<span class="line1">'+(who||'<span style="color:var(--muted)">Docente sin indicar</span>')+'</span>'+
-    '<span class="sub">'+esc(r.l)+'</span>'+
-    (bits.length?'<span class="sub">'+bits.join(' · ')+'</span>':'')+'</div></div>';
-}
-function teachers(){
-  return [...new Set(DATA.filter(r=>(state.m==='*'||r.m===state.m)&&r.p).map(r=>r.p))].sort((x,y)=>x.localeCompare(y,'es'));
-}
-function profChips(){
-  const ts=teachers();
-  profs.hidden=!ts.length;
-  if(!ts.length){profs.innerHTML='';return;}
-  const opts=[['','Todos'],...ts.map(p=>[p,p])];
-  if(!sameOpts(profs,opts)){
-    const had=profs.contains(document.activeElement)?document.activeElement.dataset.v:null;
-    profs.innerHTML='';
-    opts.forEach(([v,t])=>{
-      const b=makeChip('pchip',v,t);
-      b.onclick=()=>{state.p=(state.p===v?'':v);render();};
-      profs.appendChild(b);
-    });
-    restoFocus(profs,had);
-  }
-  [...profs.children].forEach(b=>b.setAttribute('aria-pressed',String(state.p===b.dataset.v)));
+  const wrap=document.getElementById('track'); wrap.innerHTML='';
+  MATS.forEach(m=>{const btn=document.createElement('button'); btn.className='chip'; btn.type='button'; btn.textContent=m; btn.setAttribute('aria-pressed',S_MATS.includes(m)); btn.onclick=()=>{const i=S_MATS.indexOf(m); i===-1?S_MATS.push(m):S_MATS.splice(i,1); chips(); render();}; wrap.appendChild(btn)});
+  const pwrap=document.getElementById('profs'); pwrap.innerHTML='';
+  const profs=[...new Set(DATA.filter(r=>S_MATS.length===0||S_MATS.includes(r.m)).map(r=>r.p).filter(Boolean))].sort();
+  profs.forEach(p=>{const btn=document.createElement('button'); btn.className='pchip'; btn.type='button'; btn.textContent=p; btn.setAttribute('aria-pressed',S_PROF===p); btn.onclick=()=>{S_PROF=S_PROF===p?'':p; chips(); render();}; pwrap.appendChild(btn)});
+  const note=document.getElementById('note');
+  if(S_PROF||S_MATS.length){note.hidden=false; note.innerHTML='Filtro: '+(S_MATS.join(', ')||'todas')+(S_PROF?' · '+S_PROF:'');} else note.hidden=true;
 }
 function render(){
-  profChips();
-  let list=DATA.filter(r=>state.m==='*'||r.m===state.m);
-  if(state.p) list=list.filter(r=>r.p===state.p);
-  const n=NOTES[state.m];
-  note.hidden=!n||state.m==='*'; note.textContent=n||'';
-  if(!list.length){out.innerHTML='<div class="empty"><span>No hay clases cargadas.</span></div>';return;}
-  const showMat=state.m==='*';
-  out.innerHTML=DAYS.map((d,i)=>{
-    const rs=list.filter(r=>r.d===d).sort((a,b)=>a.h.localeCompare(b.h));
-    if(!rs.length)return '';
-    return '<section class="day"><h2 class="dayname">'+d+(i===todayIdx?'<span class="hoy">hoy</span>':'')+'</h2>'+rs.map(r=>rowHTML(r,showMat)).join('')+'</section>';
-  }).join('');
+  const out=document.getElementById('out'); out.innerHTML='';
+  const filtered=DATA.filter(r=>{if(S_MATS.length&&!S_MATS.includes(r.m))return false; if(S_PROF&&r.p!==S_PROF)return false; return true;});
+  if(filtered.length===0){out.innerHTML='<div class="empty"><span>No hay clases que coincidan.</span><span style="font-size:13px">Sacá algún filtro para ver más.</span></div>'; return;}
+  DAYS.forEach(day=>{
+    const rows=filtered.filter(r=>r.d===day);
+    if(rows.length===0) return;
+    const div=document.createElement('div'); div.className='day';
+    const h3=document.createElement('div'); h3.className='dayname'; h3.textContent=day;
+    const hoy=new Date().getDay(); if(hoy===DAYS.indexOf(day)+1){const span=document.createElement('span'); span.className='hoy'; span.textContent='Hoy'; h3.appendChild(span);}
+    div.appendChild(h3);
+    rows.forEach(r=>{
+      const row=document.createElement('div'); row.className='row';
+      const t=document.createElement('div'); t.className='time'; t.textContent=r.h; row.appendChild(t);
+      const info=document.createElement('div'); info.className='info';
+      const l1=document.createElement('div'); l1.className='line1'; l1.innerHTML='<span class="mat">'+escapeHtml(r.m)+'</span> '+escapeHtml(r.a); info.appendChild(l1);
+      const l2=document.createElement('div'); l2.className='sub'; l2.textContent=r.l; info.appendChild(l2);
+      if(r.p){const l3=document.createElement('div'); l3.className='sub'; l3.textContent='Prof. '+r.p; info.appendChild(l3);}
+      if(r.o){const l4=document.createElement('div'); l4.className='sub'; l4.textContent=r.o; info.appendChild(l4);}
+      if(r.u){const l5=document.createElement('div'); l5.className='sub'; l5.innerHTML='<a href="'+escapeHtml(r.u)+'" target="_blank" rel="noopener">Aula virtual</a>'; info.appendChild(l5);}
+      row.appendChild(info);
+      div.appendChild(row);
+    });
+    out.appendChild(div);
+  });
 }
-if(vencida)document.getElementById('foot').textContent='Datos publicados por el Colegio el 6 de noviembre de 2026. Ya pasó noviembre y los horarios pueden haber cambiado: confirmalos con el Colegio antes de ir.';
-chips();render();
+function init(){
+  chips(); render();
+  const hoy=new Date(); const fin=new Date(2026,10,30);
+  if(hoy>fin) document.getElementById('foot').textContent='Datos publicados por el Colegio el 6 de noviembre de 2026. Ya pasó noviembre y los horarios pueden haber cambiado: confirmalos con el Colegio antes de ir.';
+}
+loadData();
 </script>
 </body>
 </html>
