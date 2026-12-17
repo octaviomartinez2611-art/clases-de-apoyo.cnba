@@ -57,15 +57,23 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
 .mat{color:var(--accent);font-weight:600;font-size:13px}
 .note{color:var(--muted);font-size:14px;padding:0 2px}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:20px 16px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
+.nojs{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.nojs a{color:var(--accent)}
 .foot{color:var(--muted);font-size:13px;padding:8px 2px 0}
 .head h1{margin:0;font-size:26px;line-height:1.2}
 .head p{margin:6px 0 0;color:var(--muted);font-size:15px}
 @media (max-width:480px){.row{grid-template-columns:1fr}.time{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<noscript><style>#cargando{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#out">Saltar al contenido principal</a>
+<noscript>
+  <div class="nojs" role="region" aria-label="Aviso: JavaScript desactivado">
+    <p><strong>Esta página usa JavaScript y tu navegador no lo está ejecutando.</strong> Si podés, activalo o abrila con otro navegador. Mientras tanto, abajo te dejamos la lista de horarios en una versión fija que puede no estar al día; los datos completos están en <a href="data.json">este archivo</a> o los podés pedir en el Colegio.</p>
+  </div>
+</noscript>
 <div class="wrap">
   <header class="head">
     <h1>Clases de apoyo CNBA</h1>
@@ -75,7 +83,78 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
   <main id="out" style="display:flex;flex-direction:column;gap:8px">
-    <div class="empty"><span>Cargando horarios…</span><noscript><span>Tu navegador no está ejecutando JavaScript, así que no podemos mostrar la lista. Probá recargar la página o abrirla con otro navegador.</span></noscript></div>
+    <div class="empty" id="cargando"><span>Cargando horarios…</span></div>
+    <noscript>
+      <div class="nojs" role="region" aria-label="Aviso: JavaScript desactivado">
+        <strong>Tu navegador no está ejecutando JavaScript</strong>
+        <span style="font-size:13px">Por eso los filtros no funcionan. Abajo está la lista completa de clases en una versión fija, que puede no estar actualizada. Los datos completos están en <a href="data.json">este archivo</a>; si algo no coincide, consultá en el Colegio.</span>
+      </div>
+      <section class="day" aria-label="Lunes">
+        <div class="day-header"><h3 class="dayname">Lunes</h3></div>
+        <div class="day-rows" role="list">
+          <div class="row" role="listitem">
+            <div class="time">14:00 a 15:30</div>
+            <div class="info">
+              <div class="line1"><span class="mat">Castellano</span> 1er año</div>
+              <div class="sub">Aula 101</div>
+              <div class="sub">Prof. García</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="day" aria-label="Martes">
+        <div class="day-header"><h3 class="dayname">Martes</h3></div>
+        <div class="day-rows" role="list">
+          <div class="row" role="listitem">
+            <div class="time">14:00 a 15:30</div>
+            <div class="info">
+              <div class="line1"><span class="mat">Castellano</span> 2do año</div>
+              <div class="sub">Aula 102</div>
+              <div class="sub">Prof. García</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="day" aria-label="Miércoles">
+        <div class="day-header"><h3 class="dayname">Miércoles</h3></div>
+        <div class="day-rows" role="list">
+          <div class="row" role="listitem">
+            <div class="time">14:00 a 15:30</div>
+            <div class="info">
+              <div class="line1"><span class="mat">Matemática</span> 1er año</div>
+              <div class="sub">Aula 201</div>
+              <div class="sub">Prof. López</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="day" aria-label="Jueves">
+        <div class="day-header"><h3 class="dayname">Jueves</h3></div>
+        <div class="day-rows" role="list">
+          <div class="row" role="listitem">
+            <div class="time">14:00 a 15:30</div>
+            <div class="info">
+              <div class="line1"><span class="mat">Matemática</span> 2do año</div>
+              <div class="sub">Aula 202</div>
+              <div class="sub">Prof. Martínez</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="day" aria-label="Viernes">
+        <div class="day-header"><h3 class="dayname">Viernes</h3></div>
+        <div class="day-rows" role="list">
+          <div class="row" role="listitem">
+            <div class="time">14:00 a 15:30</div>
+            <div class="info">
+              <div class="line1"><span class="mat">Inglés</span> 1er año</div>
+              <div class="sub">Aula 301</div>
+              <div class="sub">Prof. García</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </noscript>
   </main>
   <div id="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
   <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2027. Pueden cambiar a fin de año.</div>
