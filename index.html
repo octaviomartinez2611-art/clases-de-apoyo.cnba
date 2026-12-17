@@ -44,6 +44,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
 .pchip[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
 .pchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .day{display:flex;flex-direction:column;gap:8px}
+.day-rows{display:flex;flex-direction:column;gap:8px}
 .day-header{display:flex;align-items:center;gap:8px;margin:8px 0 0}
 .dayname{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
 .hoy{background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.04em}
@@ -73,9 +74,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="track" id="track" role="group" aria-label="Materia"></div>
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
-  <div id="out" style="display:flex;flex-direction:column;gap:8px">
+  <main id="out" style="display:flex;flex-direction:column;gap:8px">
     <div class="empty"><span>Cargando horarios…</span><noscript><span>Tu navegador no está ejecutando JavaScript, así que no podemos mostrar la lista. Probá recargar la página o abrirla con otro navegador.</span></noscript></div>
-  </div>
+  </main>
   <div id="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
   <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2027. Pueden cambiar a fin de año.</div>
 </div>
@@ -149,13 +150,16 @@ function render(){
   DAYS.forEach(day=>{
     const rows=filtered.filter(r=>r.d===day);
     if(rows.length===0) return;
-    const div=document.createElement('div'); div.className='day';
+    const div=document.createElement('section'); div.className='day';
+    const hid='dia-'+DAYS.indexOf(day);
+    div.setAttribute('aria-labelledby',hid);
     const header=document.createElement('div'); header.className='day-header';
-    const h3=document.createElement('h3'); h3.className='dayname'; h3.textContent=day; header.appendChild(h3);
+    const h3=document.createElement('h3'); h3.className='dayname'; h3.id=hid; h3.textContent=day; header.appendChild(h3);
+    const hoy=new Date().getDay(); if(hoy===DAYS.indexOf(day)+1){const span=document.createElement('span'); span.className='hoy'; span.textContent='Hoy'; span.setAttribute('aria-label','Hoy, clases de hoy'); header.appendChild(span);}
     div.appendChild(header);
-    const hoy=new Date().getDay(); if(hoy===DAYS.indexOf(day)+1){const span=document.createElement('span'); span.className='hoy'; span.textContent='Hoy'; div.appendChild(span);}
+    const list=document.createElement('div'); list.className='day-rows'; list.setAttribute('role','list');
     rows.forEach(r=>{
-      const row=document.createElement('div'); row.className='row';
+      const row=document.createElement('div'); row.className='row'; row.setAttribute('role','listitem');
       const t=document.createElement('div'); t.className='time'; t.textContent=r.h; row.appendChild(t);
       const info=document.createElement('div'); info.className='info';
       const l1=document.createElement('div'); l1.className='line1'; l1.innerHTML='<span class="mat">'+escapeHtml(r.m)+'</span> '+escapeHtml(r.a); info.appendChild(l1);
@@ -164,8 +168,9 @@ function render(){
       if(r.o){const l4=document.createElement('div'); l4.className='sub'; l4.textContent=r.o; info.appendChild(l4);}
       if(r.u){const l5=document.createElement('div'); l5.className='sub'; l5.innerHTML='<a href="'+escapeHtml(r.u)+'" target="_blank" rel="noopener">Aula virtual (se abre en pestaña nueva)</a>'; info.appendChild(l5);}
       row.appendChild(info);
-      div.appendChild(row);
+      list.appendChild(row);
     });
+    div.appendChild(list);
     out.appendChild(div);
   });
 }
