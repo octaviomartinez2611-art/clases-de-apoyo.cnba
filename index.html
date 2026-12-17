@@ -73,9 +73,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="track" id="track" role="group" aria-label="Materia"></div>
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
-  <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:8px">
+  <div id="out" style="display:flex;flex-direction:column;gap:8px">
     <div class="empty"><span>Cargando horarios…</span><noscript><span>Tu navegador no está ejecutando JavaScript, así que no podemos mostrar la lista. Probá recargar la página o abrirla con otro navegador.</span></noscript></div>
   </div>
+  <div id="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
   <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2027. Pueden cambiar a fin de año.</div>
 </div>
 <script>
@@ -142,7 +143,9 @@ function chips(){
 function render(){
   const out=document.getElementById('out'); out.innerHTML='';
   const filtered=DATA.filter(r=>{if(S_MATS.length&&!S_MATS.includes(r.m))return false; if(S_PROF&&r.p!==S_PROF)return false; return true;});
-  if(filtered.length===0){out.innerHTML='<div class="empty"><span>No hay clases que coincidan.</span><span style="font-size:13px">Sacá algún filtro para ver más.</span></div>'; return;}
+  const status=document.getElementById('status');
+  if(filtered.length===0){out.innerHTML='<div class="empty"><span>No hay clases que coincidan.</span><span style="font-size:13px">Sacá algún filtro para ver más.</span></div>'; status.textContent='No hay clases que coincidan'; return;}
+  status.textContent=filtered.length+' clase'+(filtered.length===1?'':'s')+' encontrada'+(filtered.length===1?'':'s');
   DAYS.forEach(day=>{
     const rows=filtered.filter(r=>r.d===day);
     if(rows.length===0) return;
