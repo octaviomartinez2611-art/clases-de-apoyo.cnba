@@ -65,7 +65,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
 @media (max-width:480px){.row{grid-template-columns:1fr}.time{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<noscript><style>#cargando{display:none}</style></noscript>
+<noscript><style>#cargando,#track,#profs,#note{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#out">Saltar al contenido principal</a>
@@ -85,10 +85,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <main id="out" style="display:flex;flex-direction:column;gap:8px">
     <div class="empty" id="cargando"><span>Cargando horarios…</span></div>
     <noscript>
-      <div class="nojs" role="region" aria-label="Aviso: JavaScript desactivado">
-        <strong>Tu navegador no está ejecutando JavaScript</strong>
-        <span style="font-size:13px">Por eso los filtros no funcionan. Abajo está la lista completa de clases en una versión fija, que puede no estar actualizada. Los datos completos están en <a href="data.json">este archivo</a>; si algo no coincide, consultá en el Colegio.</span>
-      </div>
+      <h2 class="dayname" style="margin:4px 0 2px">Lista completa (versión fija)</h2>
       <section class="day" aria-label="Lunes">
         <div class="day-header"><h3 class="dayname">Lunes</h3></div>
         <div class="day-rows" role="list">
