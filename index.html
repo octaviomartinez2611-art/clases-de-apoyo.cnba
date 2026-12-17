@@ -28,6 +28,7 @@
   --bg:#121a16; --surface:#1a2420; --ink:#e6efe9; --muted:#8fa399; --line:#2a3832; --accent:#6fcf9f; --accent-ink:#0e1a14; --soft:#22332b; color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;min-height:100%}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
@@ -153,7 +154,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
       </section>
     </noscript>
   </main>
-  <div id="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
   <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2027. Pueden cambiar a fin de año.</div>
 </div>
 <script>
@@ -207,22 +208,36 @@ function writeURL(){
   history.replaceState(null,'',url);
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function chips(){
+// Los chips se crean una sola vez: al filtrar solo se actualiza su estado.
+// Así el foco del teclado y del lector de pantalla no se pierde en cada clic.
+function toggleMat(m){const i=S_MATS.indexOf(m); i===-1?S_MATS.push(m):S_MATS.splice(i,1); syncChips(); render();}
+function toggleProf(p){S_PROF=S_PROF===p?'':p; syncChips(); render();}
+function buildChips(){
   const wrap=document.getElementById('track'); wrap.innerHTML='';
-  MATS.forEach(m=>{const btn=document.createElement('button'); btn.className='chip'; btn.type='button'; btn.textContent=m; btn.setAttribute('aria-pressed',S_MATS.includes(m)); btn.onclick=()=>{const i=S_MATS.indexOf(m); i===-1?S_MATS.push(m):S_MATS.splice(i,1); chips(); render();}; wrap.appendChild(btn)});
+  MATS.forEach(m=>{const btn=document.createElement('button'); btn.className='chip'; btn.type='button'; btn.textContent=m; btn.setAttribute('aria-pressed','false'); btn.addEventListener('click',()=>toggleMat(m)); wrap.appendChild(btn)});
   const pwrap=document.getElementById('profs'); pwrap.innerHTML='';
-  const profs=[...new Set(DATA.filter(r=>S_MATS.length===0||S_MATS.includes(r.m)).map(r=>r.p).filter(Boolean))].sort();
-  profs.forEach(p=>{const btn=document.createElement('button'); btn.className='pchip'; btn.type='button'; btn.textContent=p; btn.setAttribute('aria-pressed',S_PROF===p); btn.onclick=()=>{S_PROF=S_PROF===p?'':p; chips(); render();}; pwrap.appendChild(btn)});
+  [...new Set(DATA.map(r=>r.p).filter(Boolean))].sort().forEach(p=>{const btn=document.createElement('button'); btn.className='pchip'; btn.type='button'; btn.textContent=p; btn.setAttribute('aria-pressed','false'); btn.addEventListener('click',()=>toggleProf(p)); pwrap.appendChild(btn)});
+}
+function syncChips(){
+  const profs=[...new Set(DATA.filter(r=>S_MATS.length===0||S_MATS.includes(r.m)).map(r=>r.p).filter(Boolean))];
+  if(S_PROF&&!profs.includes(S_PROF)) S_PROF=''; // el profesor elegido ya no aplica: se limpia solo
+  document.querySelectorAll('#track .chip').forEach(b=>b.setAttribute('aria-pressed',String(S_MATS.includes(b.textContent))));
+  document.querySelectorAll('#profs .pchip').forEach(b=>{const on=b.textContent===S_PROF; b.setAttribute('aria-pressed',String(on)); b.hidden=!profs.includes(b.textContent)&&!on;});
+  document.getElementById('profs').hidden=profs.length===0;
+  // Si el chip que tenía el foco quedó oculto, el foco pasa a la primera materia (no se pierde).
+  const ae=document.activeElement;
+  if(ae&&ae.closest&&ae.closest('#profs')&&(ae.hidden||document.getElementById('profs').hidden)){const f=document.querySelector('#track .chip'); if(f) f.focus();}
   const note=document.getElementById('note');
-  if(S_PROF||S_MATS.length){note.hidden=false; note.innerHTML='Filtro: '+(S_MATS.join(', ')||'todas')+(S_PROF?' · '+S_PROF:'');} else note.hidden=true;
+  if(S_PROF||S_MATS.length){note.hidden=false; note.innerHTML='Filtro: '+(S_MATS.map(escapeHtml).join(', ')||'todas')+(S_PROF?' · '+escapeHtml(S_PROF):'');} else note.hidden=true;
   writeURL();
 }
 function render(){
   const out=document.getElementById('out'); out.innerHTML='';
   const filtered=DATA.filter(r=>{if(S_MATS.length&&!S_MATS.includes(r.m))return false; if(S_PROF&&r.p!==S_PROF)return false; return true;});
   const status=document.getElementById('status');
-  if(filtered.length===0){out.innerHTML='<div class="empty"><span>No hay clases que coincidan.</span><span style="font-size:13px">Sacá algún filtro para ver más.</span></div>'; status.textContent='No hay clases que coincidan'; return;}
-  status.textContent=filtered.length+' clase'+(filtered.length===1?'':'s')+' encontrada'+(filtered.length===1?'':'s');
+  const filtro=[...S_MATS, S_PROF].filter(Boolean).join(', ');
+  if(filtered.length===0){out.innerHTML='<div class="empty"><span>No hay clases que coincidan.</span><span style="font-size:13px">Sacá algún filtro para ver más.</span></div>'; status.textContent=(filtro?'Con el filtro '+filtro+': ':'')+'no hay clases que coincidan.'; return;}
+  status.textContent=(filtro?'Con el filtro '+filtro+': ':'')+filtered.length+' clase'+(filtered.length===1?'':'s')+' encontrada'+(filtered.length===1?'':'s')+'.';
   DAYS.forEach(day=>{
     const rows=filtered.filter(r=>r.d===day);
     if(rows.length===0) return;
@@ -251,7 +266,7 @@ function render(){
   });
 }
 function init(){
-  chips(); render();
+  buildChips(); syncChips(); render();
   const hoy=new Date(); const fin=new Date(2027,10,30);
   if(hoy>fin) document.getElementById('foot').textContent='Datos publicados por el Colegio el 6 de noviembre de 2027. Ya pasó noviembre y los horarios pueden haber cambiado: confirmalos con el Colegio antes de ir.';
 }
