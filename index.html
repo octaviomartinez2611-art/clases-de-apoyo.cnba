@@ -76,7 +76,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:8px">
     <div class="empty"><span>Cargando horarios…</span><noscript><span>Tu navegador no está ejecutando JavaScript, así que no podemos mostrar la lista. Probá recargar la página o abrirla con otro navegador.</span></noscript></div>
   </div>
-  <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2026. Pueden cambiar a fin de año.</div>
+  <div class="foot" id="foot" aria-live="polite">Datos publicados por el Colegio el 6 de noviembre de 2027. Pueden cambiar a fin de año.</div>
 </div>
 <script>
 // Carga data.json (campos: materia, años, dia, horario, lugar, profesor, observaciones, aulaVirtual)
@@ -168,8 +168,8 @@ function render(){
 }
 function init(){
   chips(); render();
-  const hoy=new Date(); const fin=new Date(2026,10,30);
-  if(hoy>fin) document.getElementById('foot').textContent='Datos publicados por el Colegio el 6 de noviembre de 2026. Ya pasó noviembre y los horarios pueden haber cambiado: confirmalos con el Colegio antes de ir.';
+  const hoy=new Date(); const fin=new Date(2027,10,30);
+  if(hoy>fin) document.getElementById('foot').textContent='Datos publicados por el Colegio el 6 de noviembre de 2027. Ya pasó noviembre y los horarios pueden haber cambiado: confirmalos con el Colegio antes de ir.';
 }
 loadData();
 </script>
