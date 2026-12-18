@@ -85,7 +85,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
   <div class="track" id="track" role="group" aria-label="Materia"></div>
   <div class="profs" id="profs" role="group" aria-label="Profesor"></div>
   <div class="note" id="note" hidden></div>
-  <main id="out" style="display:flex;flex-direction:column;gap:8px">
+  <main id="out" role="region" aria-label="Grilla de horarios" aria-live="polite" aria-atomic="true" style="display:flex;flex-direction:column;gap:8px">
     <div class="empty" id="cargando"><span>Cargando horarios…</span></div>
     <noscript>
       <h2 class="dayname" style="margin:4px 0 2px">Lista completa (versión fija)</h2>
