@@ -186,6 +186,7 @@ async function loadData() {
       '<span style="font-size:13px">Intentá recargar la página o contactá al colegio.</span></div>';
     return;
   }
+  MATS = [...new Set(DATA.map(r=>r.m))];
   readURL();
   init();
 }
